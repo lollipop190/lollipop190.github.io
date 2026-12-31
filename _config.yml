@@ -1,0 +1,41 @@
+language: en
+name: Chaoyue Zhang
+alternate_name: ""
+initials: "" 
+photo: "photo.jpg"
+bio: >-
+  I'm currently a fourth-year Ph.D. Candidate supervised by Prof. [Minxue Pan](https://minxuepan.github.io/) and Yifei Lu at the [Software Institute](https://https://software.nju.edu.cn), [Nanjing University](https://www.nju.edu.cn/).
+  My research is currently focused on static program analysis, especially pointer analysis for Java programs.
+
+basics:
+  - Ph.D. Candidate
+  - Software Institute, Nanjing University
+  - "Email: zcy@smail.nju.edu.cn"
+# Add entries below in display order. Every field is optional.
+# DOI accepts an identifier or doi.org URL. Tool accepts a URL or text.
+papers:
+  - venue: "TOPLAS 2026"
+    authors: [Chaoyue Zhang, Yifei Lu, Minxue Pan, Xuandong Li]
+    artifact: "https://zenodo.org/records/24622509" # URL or status text
+    title: "A Principled and Efficient Framework for Fine-Grained Selective Object-Sensitive Pointer Analysis"
+    doi: "https://doi.org/10.1145/3877608"
+    tool: "https://github.com/SEG-DENSE/MOON"
+  - venue: "OOPSLA 2025"
+    authors: [Chaoyue Zhang, Longlong Lu, Yifei Lu, Minxue Pan, Xuandong Li]
+    artifact: "https://zenodo.org/records/16890176" # URL or status text
+    title: "Towards a Theoretically-Backed and Practical Framework for Selective Object-Sensitive Pointer Analysis"
+    doi: "https://doi.org/10.1145/3763111"
+    tool: "https://github.com/SEG-DENSE/MOON/tree/oopsla-artifact"
+
+
+labels:
+  subtitle: Research
+  about: About me
+  papers: Papers
+  empty: No papers listed yet.
+  doi: DOI
+  tool: Tool
+  artifact: Artifact
+
+analytics:
+  goatcounter: "lollipop190" # Site code only. Leave blank to disable tracking.

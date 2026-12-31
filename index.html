@@ -1,0 +1,95 @@
+---
+---
+{% assign initial = site.name | slice: 0, 1 %}
+{% assign mark = site.initials | default: initial %}
+{% assign labels = site.labels %}
+<!doctype html>
+<html lang="{{ site.language | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.name | escape }}{% if labels.subtitle != empty %} · {{ labels.subtitle | escape }}{% endif %}</title>
+  <link rel="stylesheet" href="style.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <main>
+    <section id="profile">
+      {% if site.photo and site.photo != empty %}
+        <img class="portrait" src="{{ site.photo | escape }}" alt="{{ site.name | escape }}">
+      {% else %}
+        <div class="portrait" aria-hidden="true">{{ mark | escape }}</div>
+      {% endif %}
+      <div>
+        <h2>{{ site.name | escape }}</h2>
+        {% if site.alternate_name and site.alternate_name != empty %}
+          <div class="alternate">{{ site.alternate_name | escape }}</div>
+        {% endif %}
+        <ul class="basics">
+          {% for fact in site.basics %}
+            <li>{{ fact | markdownify | strip }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% if site.bio and site.bio != empty %}
+      <section id="about">
+        <h2>{{ labels.about | escape }}</h2>
+        <div class="bio">{{ site.bio | markdownify }}</div>
+      </section>
+    {% endif %}
+    <section id="papers">
+      <h2>{{ labels.papers | escape }}</h2>
+      {% capture rows %}
+        {% for paper in site.papers %}
+          {% assign title = paper.title | strip %}
+          {% assign doi = paper.doi | strip | split: 'doi.org/' | last | strip %}
+          {% assign tool = paper.tool | strip %}
+          {% assign venue = paper.venue | strip %}
+          {% assign authors = paper.authors | join: ", " | strip %}
+          {% assign artifact = paper.artifact | strip %}
+          {% if title == empty and doi == empty and tool == empty and venue == empty and authors == empty and artifact == empty %}{% continue %}{% endif %}
+          <li>
+            {% if venue != empty %}<span class="venue">{{ venue | escape }}</span>{% endif %}
+            <div>
+              {% if title != empty %}<strong>{{ title | escape }}</strong>{% endif %}
+              {% if authors != empty %}
+                <div class="authors">
+                  {% for author in paper.authors -%}
+                    {% assign name = author | strip -%}
+                    {% if name == site.name %}<b>{{ name | escape }}</b>{% else %}{{ name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}
+                  {%- endfor %}
+                </div>
+              {% endif %}
+              {% if doi != empty %}
+                <a href="https://doi.org/{{ doi | replace: '#', '%23' | replace: '?', '%3F' | escape }}">{{ labels.doi | escape }} {{ doi | escape }}</a>
+              {% endif %}
+              {% assign resources = "tool,artifact" | split: "," %}
+              {% for key in resources %}
+                {% assign value = paper[key] | strip %}
+                {% if value == empty %}{% continue %}{% endif %}
+                {% assign protocol = value | split: '://' | first | downcase %}
+                {% if protocol == 'https' or protocol == 'http' %}
+                  <a href="{{ value | escape }}">{{ labels[key] | escape }} ↗</a>
+                {% else %}
+                  <span class="resource">{{ value | escape }}</span>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </li>
+        {% endfor %}
+      {% endcapture %}
+      {% assign rows = rows | strip %}
+      {% if rows == empty %}
+        <div class="empty">{{ labels.empty | escape }}</div>
+      {% else %}
+        <ul>{{ rows }}</ul>
+      {% endif %}
+    </section>
+  </main>
+  {% assign goatcode = site.analytics.goatcounter | strip %}
+  {% if jekyll.environment == "production" and goatcode != empty %}
+    <script data-goatcounter="https://{{ goatcode | escape }}.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
+</body>
+</html>
